@@ -423,7 +423,72 @@ def motif_fylex():
     return "".join(out)
 
 
+def motif_radar():
+    out = []
+    # a sonar sweep over upcoming cliffs; the big one gets a warning tag
+    cx, cy = 106, 104
+    for r in (30, 60, 90):
+        out.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke="{FAINT}" stroke-width="1.5"/>')
+    out.append(f'<path d="M{cx} {cy}L{cx + 90} {cy}A90 90 0 0 0 {cx + 90 * math.cos(-0.9):.1f} {cy + 90 * math.sin(-0.9):.1f}Z" fill="{AMBER}" fill-opacity=".14"/>')
+    out.append(f'<path d="M{cx} {cy}L{cx + 90} {cy}" stroke="{AMBER}" stroke-width="2"/>')
+    for x, y, r in [(70, 64, 3), (150, 140, 3), (60, 150, 3), (128, 44, 3)]:
+        out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{DIM}"/>')
+    out.append(f'<circle cx="166" cy="78" r="12" fill="{AMBER}" fill-opacity=".22"/><circle cx="166" cy="78" r="5" fill="{AMBER}"/>')
+    out.append(text(4, 214, "cliff = 18.3× 24h volume", 11, "m", AMBER))
+    out.append(text(4, 232, "escrow → wallet → relock", 11, "m", DIM))
+    return "".join(out)
+
+
+def motif_listing():
+    out = []
+    # price path around a listing notice: flat before, a jump after detection
+    prices = [150, 148, 151, 149, 150, 147, 149, 112, 96, 88, 92, 84, 80]
+    xs = [6 + i * 16.5 for i in range(len(prices))]
+    out.append(f'<path d="M{xs[6] + 8:.0f} 20V176" stroke="{VIOLET}" stroke-dasharray="4 4" stroke-width="1.5"/>')
+    out.append(text(xs[6] + 14, 32, "notice", 11, "m", VIOLET))
+    out.append(f'<path d="{pts(zip(xs, prices))}" stroke="{CYAN}" stroke-width="2" stroke-linejoin="round"/>')
+    out.append(f'<path d="M6 176H204" stroke="{FAINT}" stroke-width="1.5"/>')
+    out.append(text(4, 200, "-60 min", 11, "m", DIM))
+    out.append(text(204, 200, "+60 min", 11, "m", DIM, "end"))
+    out.append(text(4, 226, "Upbit listings · Solana DEX", 11, "m", DIM))
+    return "".join(out)
+
+
+def motif_stop():
+    out = []
+    # candles falling toward a stop line: one wicks through, one gaps through
+    candles = [(20, 40, 70, 30, 80), (44, 66, 96, 58, 104), (68, 92, 120, 86, 168), (92, 118, 140, 110, 148), (116, 150, 186, 144, 190), (140, 176, 196, 170, 202)]
+    for x, o, c, hi, lo in candles:
+        col = ROSE if lo > 160 else DIM
+        out.append(f'<path d="M{x + 7} {hi}V{lo}" stroke="{col}" stroke-width="1.5"/>')
+        out.append(f'<rect x="{x}" y="{o}" width="14" height="{c - o}" fill="{col}" fill-opacity=".55"/>')
+    out.append(f'<path d="M6 160H206" stroke="{AMBER}" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    out.append(text(206, 154, "stop -10%", 11, "m", AMBER, "end"))
+    out.append(text(4, 226, "wick only · gap through", 11, "m", DIM))
+    return "".join(out)
+
+
+def motif_perp():
+    out = []
+    # account health falling toward liquidation, rescued just before the line
+    health = [40, 52, 66, 84, 104, 126, 142, 150, 132, 112, 100, 96]
+    xs = [6 + i * 18 for i in range(len(health))]
+    out.append(f'<path d="M6 170H204" stroke="{ROSE}" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    out.append(text(204, 188, "liquidation", 11, "m", ROSE, "end"))
+    out.append(f'<path d="{pts(zip(xs, health))}" stroke="{CYAN}" stroke-width="2" stroke-linejoin="round"/>')
+    out.append(f'<circle cx="{xs[7]}" cy="{health[7]}" r="6" fill="{AMBER}"/>')
+    label_w = text_width("rescue +0.23", 10) + 10
+    out.append(f'<rect x="{xs[7] - 10 - label_w:.0f}" y="{health[7] + 2}" width="{label_w:.0f}" height="15" fill="{AMBER}"/>')
+    out.append(text(round(xs[7] - 5 - label_w), health[7] + 13, "rescue +0.23", 10, "m", BG))
+    out.append(text(4, 226, "Phoenix perps · Guard", 11, "m", DIM))
+    return "".join(out)
+
+
 CARDS = {
+    "unlockradar": ("Unlock Radar", "long tail · ai agent", "Watches Streamflow vesting cliffs on Solana, sizes each release against CoinGecko DEX reserves and volume, and follows the tokens from escrow to the first move.", ["TypeScript", "Next.js", "Solana"], motif_radar, AMBER),
+    "stoprehearsal": ("Stop Rehearsal", "long tail · trading", "Replays a stop order on a Solana pool with CoinGecko candles and trades: no touch, wick only, gap through or clean stop-out, and it abstains on thin evidence.", ["TypeScript", "Next.js", "CoinGecko"], motif_stop, ROSE),
+    "pricedin": ("Priced In", "long tail · analytics", "Was an Upbit listing already priced in? Compares Solana DEX returns in the hour before and after each listing notice was detected, with buys counted per mint.", ["TypeScript", "Next.js", "CoinGecko"], motif_listing, VIOLET),
+    "perpchute": ("PerpChute", "solana perps · team", "Liquidation rescue for Phoenix perps. An on-chain Guard checks every rescue before and after and pays the rescuer a small bounty; collateral never leaves Phoenix.", ["Rust", "Anchor", "TypeScript"], motif_perp, CYAN),
     "trellis": ("Trellis", "solana · co-founder", "A family USDC vault on Solana. The program enforces payee lists, daily limits, a 48-hour cooldown and guardian approvals; web, desktop and kiosk apps only talk to it.", ["Rust", "Anchor", "Next.js", "Tauri"], motif_trellis, CYAN),
     "quantlab": ("Quant Quantum Lab", "research · qaoa", "Vectorised backtests for SMA-RSI trend strategies without look-ahead bias, plus small portfolio selection solved with QAOA on Qiskit.", ["Python", "Qiskit", "pandas"], motif_qaoa, VIOLET),
     "quantvantage": ("QuantVantage AI", "fintech · nlp", "An n8n pipeline reads financial news, Gemini scores sentiment per ticker, and a PyTorch model forecasts short-term moves for AAPL, IONQ and crypto.", ["Next.js", "FastAPI", "PyTorch", "n8n"], motif_sentiment, AMBER),

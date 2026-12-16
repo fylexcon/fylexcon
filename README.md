@@ -16,6 +16,14 @@ I build full-stack products end to end, from the database schema to the mobile c
 ## Projects
 
 <p>
+  <a href="https://github.com/fylexcon/unlock-radar"><img src="./assets/cards/unlockradar.svg" width="49%" alt="Unlock Radar: Solana vesting cliffs sized against CoinGecko market data" /></a>
+  <a href="https://github.com/fylexcon/stop-order-rehearsal"><img src="./assets/cards/stoprehearsal.svg" width="49%" alt="Stop-order Rehearsal: replay a stop order on a Solana pool" /></a>
+</p>
+<p>
+  <a href="https://github.com/fylexcon/priced-in"><img src="./assets/cards/pricedin.svg" width="49%" alt="Priced In: Solana DEX returns around Upbit listing notices" /></a>
+  <a href="https://github.com/barisparlakk/perpchute"><img src="./assets/cards/perpchute.svg" width="49%" alt="PerpChute: liquidation rescue for Phoenix perps on Solana" /></a>
+</p>
+<p>
   <a href="https://github.com/Zer0C00I/Trellis"><img src="./assets/cards/trellis.svg" width="49%" alt="Trellis: a family USDC vault on Solana" /></a>
   <a href="https://github.com/fylexcon/quantlab"><img src="./assets/cards/quantlab.svg" width="49%" alt="Quant Quantum Lab: trend backtests and QAOA portfolio selection" /></a>
 </p>
