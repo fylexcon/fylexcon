@@ -16,27 +16,30 @@ I build full-stack products end to end, from the database schema to the mobile c
 ## Projects
 
 <p>
-  <a href="https://github.com/fylexcon/unlock-radar"><img src="./assets/cards/unlockradar.svg" width="49%" alt="Unlock Radar: Solana vesting cliffs sized against CoinGecko market data" /></a>
-  <a href="https://github.com/fylexcon/stop-order-rehearsal"><img src="./assets/cards/stoprehearsal.svg" width="49%" alt="Stop-order Rehearsal: replay a stop order on a Solana pool" /></a>
+  <a href="https://github.com/barisparlakk/Cashdiff"><img src="./assets/cards/cashdiff.svg" width="49%" alt="CashDiff: automatic price-drop refunds in USDC on Solana, now on Android for Seeker" /></a>
+  <a href="https://github.com/Zer0C00I/Trellis"><img src="./assets/cards/trellis.svg" width="49%" alt="Trellis: a family USDC vault on Solana" /></a>
 </p>
 <p>
+  <a href="https://github.com/fylexcon/unlock-radar"><img src="./assets/cards/unlockradar.svg" width="49%" alt="Unlock Radar: Solana vesting cliffs sized against CoinGecko market data" /></a>
   <a href="https://github.com/fylexcon/priced-in"><img src="./assets/cards/pricedin.svg" width="49%" alt="Priced In: Solana DEX returns around Upbit listing notices" /></a>
+</p>
+<p>
+  <a href="https://github.com/fylexcon/stop-order-rehearsal"><img src="./assets/cards/stoprehearsal.svg" width="49%" alt="Stop-order Rehearsal: replay a stop order on a Solana pool" /></a>
   <a href="https://github.com/barisparlakk/perpchute"><img src="./assets/cards/perpchute.svg" width="49%" alt="PerpChute: liquidation rescue for Phoenix perps on Solana" /></a>
 </p>
 <p>
-  <a href="https://github.com/Zer0C00I/Trellis"><img src="./assets/cards/trellis.svg" width="49%" alt="Trellis: a family USDC vault on Solana" /></a>
   <a href="https://github.com/fylexcon/quantlab"><img src="./assets/cards/quantlab.svg" width="49%" alt="Quant Quantum Lab: trend backtests and QAOA portfolio selection" /></a>
-</p>
-<p>
   <a href="https://github.com/fylexcon/quantvantage-ai"><img src="./assets/cards/quantvantage.svg" width="49%" alt="QuantVantage AI: news sentiment and price forecasting" /></a>
+</p>
+<p>
   <a href="https://github.com/fylexcon/NOCTIS-ORBIT"><img src="./assets/cards/noctis.svg" width="49%" alt="NOCTIS ORBIT: in-browser SAR change detection" /></a>
-</p>
-<p>
   <a href="https://github.com/fylexcon/Moon-Rover"><img src="./assets/cards/moonrover.svg" width="49%" alt="Moon-Rover: lunar terrain and rover path planning" /></a>
-  <a href="https://github.com/fylexcon/OpenROV-Base"><img src="./assets/cards/openrov.svg" width="49%" alt="OpenROV-Base: ROS 2 stack for underwater vehicles" /></a>
 </p>
 <p>
+  <a href="https://github.com/fylexcon/OpenROV-Base"><img src="./assets/cards/openrov.svg" width="49%" alt="OpenROV-Base: ROS 2 stack for underwater vehicles" /></a>
   <a href="https://github.com/fylexcon/ResQSwarm"><img src="./assets/cards/resqswarm.svg" width="49%" alt="ResQSwarm: command panel for a rescue robot swarm" /></a>
+</p>
+<p>
   <a href="https://github.com/fylexcon/FYLEX"><img src="./assets/cards/fylex.svg" width="49%" alt="FYLEX: Steam-first social gaming platform" /></a>
 </p>
 
@@ -46,6 +49,7 @@ I build full-stack products end to end, from the database schema to the mobile c
 
 | | | |
 |:--|:--|--:|
+| **Co-founder** | CashDiff · automatic price-drop refunds in USDC on Solana, 1st overall at Dev3pack; built the Anchor program and the Next.js web app, now also an Android app for Seeker | `2026–` |
 | **Co-founder** | Trellis · non-custodial family USDC vault on Solana; Next.js dashboard, Anchor program, devnet deployment | `2026–` |
 | **Software developer** | Caladrius · React and TypeScript front ends for AI-driven SaaS products | `2025–` |
 | **Vice president** | IEEE İnönü Student Branch · 100+ members; previously Computer Society chair, ran Python, data science and ML workshops | `2025–` |

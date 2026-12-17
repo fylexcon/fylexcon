@@ -484,11 +484,32 @@ def motif_perp():
     return "".join(out)
 
 
+def motif_cashdiff():
+    out = []
+    # a price that drops inside the 30-day window; the gap is paid back in USDC
+    out.append(f'<rect x="6" y="20" width="198" height="150" fill="{CYAN}" fill-opacity=".05"/>')
+    out.append(text(10, 36, "30-day window", 11, "m", DIM))
+    prices = [70, 70, 72, 70, 71, 70, 70, 118, 116, 118, 117, 118]
+    xs = [6 + i * 18 for i in range(len(prices))]
+    out.append(f'<path d="M6 70H204" stroke="{DIM}" stroke-opacity=".5" stroke-dasharray="4 4"/>')
+    out.append(f'<path d="{pts(zip(xs, prices))}" stroke="{CYAN}" stroke-width="2" stroke-linejoin="round"/>')
+    out.append(f'<circle cx="6" cy="70" r="5" fill="{AMBER}"/>')
+    out.append(f'<path d="M190 74V114" stroke="{AMBER}" stroke-width="2"/>')
+    out.append(f'<path d="M184 74H196M184 114H196" stroke="{AMBER}" stroke-width="2"/>')
+    label_w = text_width("diff → USDC", 10) + 10
+    out.append(f'<rect x="{196 - label_w:.0f}" y="128" width="{label_w:.0f}" height="15" fill="{AMBER}"/>')
+    out.append(text(round(201 - label_w), 139, "diff → USDC", 10, "m", BG))
+    out.append(text(4, 204, "no claim to file", 11, "m", DIM))
+    out.append(text(4, 226, "web · extension · Seeker", 11, "m", DIM))
+    return "".join(out)
+
+
 CARDS = {
-    "unlockradar": ("Unlock Radar", "long tail · ai agent", "Watches Streamflow vesting cliffs on Solana, sizes each release against CoinGecko DEX reserves and volume, and follows the tokens from escrow to the first move.", ["TypeScript", "Next.js", "Solana"], motif_radar, AMBER),
-    "stoprehearsal": ("Stop Rehearsal", "long tail · trading", "Replays a stop order on a Solana pool with CoinGecko candles and trades: no touch, wick only, gap through or clean stop-out, and it abstains on thin evidence.", ["TypeScript", "Next.js", "CoinGecko"], motif_stop, ROSE),
-    "pricedin": ("Priced In", "long tail · analytics", "Was an Upbit listing already priced in? Compares Solana DEX returns in the hour before and after each listing notice was detected, with buys counted per mint.", ["TypeScript", "Next.js", "CoinGecko"], motif_listing, VIOLET),
-    "perpchute": ("PerpChute", "solana perps · team", "Liquidation rescue for Phoenix perps. An on-chain Guard checks every rescue before and after and pays the rescuer a small bounty; collateral never leaves Phoenix.", ["Rust", "Anchor", "TypeScript"], motif_perp, CYAN),
+    "cashdiff": ("CashDiff", "dev3pack winner · co-founder", "Price dropped? Get the diff. If something you bought gets cheaper within 30 days, a Solana program pays you the difference in USDC. Now also an Android app for Seeker.", ["Rust", "Anchor", "Next.js", "Expo"], motif_cashdiff, AMBER),
+    "unlockradar": ("Unlock Radar", "long tail · founder", "Watches Streamflow vesting cliffs on Solana, sizes each release against CoinGecko DEX reserves and volume, and follows the tokens from escrow to the first move.", ["TypeScript", "Next.js", "Solana"], motif_radar, AMBER),
+    "stoprehearsal": ("Stop Rehearsal", "long tail · founder", "Replays a stop order on a Solana pool with CoinGecko candles and trades: no touch, wick only, gap through or clean stop-out, and it abstains on thin evidence.", ["TypeScript", "Next.js", "CoinGecko"], motif_stop, ROSE),
+    "pricedin": ("Priced In", "long tail · founder", "Was an Upbit listing already priced in? Compares Solana DEX returns in the hour before and after each listing notice was detected, with buys counted per mint.", ["TypeScript", "Next.js", "CoinGecko"], motif_listing, VIOLET),
+    "perpchute": ("PerpChute", "solana perps · co-founder", "Liquidation rescue for Phoenix perps. An on-chain Guard checks every rescue before and after and pays the rescuer a small bounty; collateral never leaves Phoenix.", ["Rust", "Anchor", "TypeScript"], motif_perp, CYAN),
     "trellis": ("Trellis", "solana · co-founder", "A family USDC vault on Solana. The program enforces payee lists, daily limits, a 48-hour cooldown and guardian approvals; web, desktop and kiosk apps only talk to it.", ["Rust", "Anchor", "Next.js", "Tauri"], motif_trellis, CYAN),
     "quantlab": ("Quant Quantum Lab", "research · qaoa", "Vectorised backtests for SMA-RSI trend strategies without look-ahead bias, plus small portfolio selection solved with QAOA on Qiskit.", ["Python", "Qiskit", "pandas"], motif_qaoa, VIOLET),
     "quantvantage": ("QuantVantage AI", "fintech · nlp", "An n8n pipeline reads financial news, Gemini scores sentiment per ticker, and a PyTorch model forecasts short-term moves for AAPL, IONQ and crypto.", ["Next.js", "FastAPI", "PyTorch", "n8n"], motif_sentiment, AMBER),
