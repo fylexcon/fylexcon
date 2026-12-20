@@ -504,12 +504,40 @@ def motif_cashdiff():
     return "".join(out)
 
 
+def motif_groupbuy():
+    out = []
+    # price per person falls as the group grows; buyers above the final price get the difference back
+    n_max, clear = 10, 7
+    unit, fee = 0.22, 1.5
+    v = lambda n: (unit + fee / n) / (unit + fee)
+    X = lambda n: 10 + (n - 1) * 21
+    Y = lambda k: 176 - 150 * k
+    p = v(clear)
+    path = [(X(1), Y(v(1)))]
+    for n in range(2, n_max + 1):
+        path += [(X(n), Y(v(n - 1))), (X(n), Y(v(n)))]
+    out.append(f'<path d="M10 176H204" stroke="{FAINT}" stroke-width="1.5"/>')
+    out.append(f'<path d="{pts(path)}" stroke="{INK}" stroke-opacity=".75" stroke-width="2" stroke-linejoin="round"/>')
+    out.append(f'<path d="M10 {Y(p):.0f}H204" stroke="{AMBER}" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    budgets = [0.36, 0.2, 0.29, 0.12, 0.33, 0.08, 0.17]
+    for i, b in enumerate(budgets):
+        x = X(i + 1) + 10
+        out.append(f'<path d="M{x} {Y(p + b):.0f}V{Y(p):.0f}" stroke="{AMBER}" stroke-width="1.5"/>')
+        out.append(f'<circle cx="{x}" cy="{Y(p + b):.0f}" r="4" fill="{CYAN}"/>')
+    for i, b in enumerate([0.07, 0.11, 0.05]):
+        out.append(f'<circle cx="{X(clear + 1 + i) + 10 - (10 if i == 2 else 0)}" cy="{Y(p - b):.0f}" r="3" fill="{DIM}"/>')
+    out.append(text(4, 204, "more buyers, lower price", 11, "m", DIM))
+    out.append(text(4, 226, "refund above the final price", 11, "m", AMBER))
+    return "".join(out)
+
+
 CARDS = {
     "cashdiff": ("CashDiff", "dev3pack winner · co-founder", "Price dropped? Get the diff. If something you bought gets cheaper within 30 days, a Solana program pays you the difference in USDC. Now also an Android app for Seeker.", ["Rust", "Anchor", "Next.js", "Expo"], motif_cashdiff, AMBER),
     "unlockradar": ("Unlock Radar", "long tail · founder", "Watches Streamflow vesting cliffs on Solana, sizes each release against CoinGecko DEX reserves and volume, and follows the tokens from escrow to the first move.", ["TypeScript", "Next.js", "Solana"], motif_radar, AMBER),
     "stoprehearsal": ("Stop Rehearsal", "long tail · founder", "Replays a stop order on a Solana pool with CoinGecko candles and trades: no touch, wick only, gap through or clean stop-out, and it abstains on thin evidence.", ["TypeScript", "Next.js", "CoinGecko"], motif_stop, ROSE),
     "pricedin": ("Priced In", "long tail · founder", "Was an Upbit listing already priced in? Compares Solana DEX returns in the hour before and after each listing notice was detected, with buys counted per mint.", ["TypeScript", "Next.js", "CoinGecko"], motif_listing, VIOLET),
     "perpchute": ("PerpChute", "solana perps · co-founder", "Liquidation rescue for Phoenix perps. An on-chain Guard checks every rescue before and after and pays the rescuer a small bounty; collateral never leaves Phoenix.", ["Rust", "Anchor", "TypeScript"], motif_perp, CYAN),
+    "biriktik": ("Biriktik", "monad blitz kayseri · founder", "Group buying on Monad: the more people join, the lower the price. Buyers deposit the most they would pay, and the contract refunds anyone above the final clearing price.", ["Solidity", "Foundry", "React", "viem"], motif_groupbuy, AMBER),
     "trellis": ("Trellis", "solana · co-founder", "A family USDC vault on Solana. The program enforces payee lists, daily limits, a 48-hour cooldown and guardian approvals; web, desktop and kiosk apps only talk to it.", ["Rust", "Anchor", "Next.js", "Tauri"], motif_trellis, CYAN),
     "quantlab": ("Quant Quantum Lab", "research · qaoa", "Vectorised backtests for SMA-RSI trend strategies without look-ahead bias, plus small portfolio selection solved with QAOA on Qiskit.", ["Python", "Qiskit", "pandas"], motif_qaoa, VIOLET),
     "quantvantage": ("QuantVantage AI", "fintech · nlp", "An n8n pipeline reads financial news, Gemini scores sentiment per ticker, and a PyTorch model forecasts short-term moves for AAPL, IONQ and crypto.", ["Next.js", "FastAPI", "PyTorch", "n8n"], motif_sentiment, AMBER),

@@ -28,18 +28,19 @@ I build full-stack products end to end, from the database schema to the mobile c
   <a href="https://github.com/barisparlakk/perpchute"><img src="./assets/cards/perpchute.svg" width="49%" alt="PerpChute: liquidation rescue for Phoenix perps on Solana" /></a>
 </p>
 <p>
+  <a href="https://biriktik.vercel.app"><img src="./assets/cards/biriktik.svg" width="49%" alt="Biriktik: group buying on Monad where the price drops as more people join" /></a>
   <a href="https://github.com/fylexcon/quantlab"><img src="./assets/cards/quantlab.svg" width="49%" alt="Quant Quantum Lab: trend backtests and QAOA portfolio selection" /></a>
+</p>
+<p>
   <a href="https://github.com/fylexcon/quantvantage-ai"><img src="./assets/cards/quantvantage.svg" width="49%" alt="QuantVantage AI: news sentiment and price forecasting" /></a>
-</p>
-<p>
   <a href="https://github.com/fylexcon/NOCTIS-ORBIT"><img src="./assets/cards/noctis.svg" width="49%" alt="NOCTIS ORBIT: in-browser SAR change detection" /></a>
+</p>
+<p>
   <a href="https://github.com/fylexcon/Moon-Rover"><img src="./assets/cards/moonrover.svg" width="49%" alt="Moon-Rover: lunar terrain and rover path planning" /></a>
-</p>
-<p>
   <a href="https://github.com/fylexcon/OpenROV-Base"><img src="./assets/cards/openrov.svg" width="49%" alt="OpenROV-Base: ROS 2 stack for underwater vehicles" /></a>
-  <a href="https://github.com/fylexcon/ResQSwarm"><img src="./assets/cards/resqswarm.svg" width="49%" alt="ResQSwarm: command panel for a rescue robot swarm" /></a>
 </p>
 <p>
+  <a href="https://github.com/fylexcon/ResQSwarm"><img src="./assets/cards/resqswarm.svg" width="49%" alt="ResQSwarm: command panel for a rescue robot swarm" /></a>
   <a href="https://github.com/fylexcon/FYLEX"><img src="./assets/cards/fylex.svg" width="49%" alt="FYLEX: Steam-first social gaming platform" /></a>
 </p>
 
@@ -53,7 +54,7 @@ I build full-stack products end to end, from the database schema to the mobile c
 | **Co-founder** | Trellis · non-custodial family USDC vault on Solana; Next.js dashboard, Anchor program, devnet deployment | `2026–` |
 | **Software developer** | Caladrius · React and TypeScript front ends for AI-driven SaaS products | `2025–` |
 | **Vice president** | IEEE İnönü Student Branch · 100+ members; previously Computer Society chair, ran Python, data science and ML workshops | `2025–` |
-| **Competitions** | Long Tail, CoinGecko × Superteam (Unlock Radar, Priced In, Stop-order Rehearsal; CashDiff in the Seeker track) · Solana Perps and Prediction Markets (PerpChute) · Monad Blitz Kayseri (Sıra, course registration on Monad) · NASA Space Apps (NOCTIS ORBIT) · Teknofest (ROS 2 perception on Jetson Orin Nano) · TUA lunar programme (Moon-Rover) | |
+| **Competitions** | Long Tail, CoinGecko × Superteam (Unlock Radar, Priced In, Stop-order Rehearsal; CashDiff in the Seeker track) · Solana Perps and Prediction Markets (PerpChute) · Monad Blitz Kayseri (Biriktik, group buying on Monad, built solo) · NASA Space Apps (NOCTIS ORBIT) · Teknofest (ROS 2 perception on Jetson Orin Nano) · TUA lunar programme (Moon-Rover) | |
 
 ## Toolkit
 
